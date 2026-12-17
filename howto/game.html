@@ -316,7 +316,8 @@ function update(dt) {
   if (S.flee) S.fleeAge = (S.fleeAge || 0) + dt;
   if (S.flee && !S.npc?.grab) {
     S.fleeT += dt;
-    if (S.fleeT >= 3) { S.fleeT -= 3; S.served++; pop(222, 100, '+1', '#2a9d58');   // shown by the score, so it doesn't give away which chicken is you snd(1320, 0.08, 'triangle', 0.04); }
+    // +1 pops up by the score, so it doesn't give away which chicken is you
+    if (S.fleeT >= 3) { S.fleeT -= 3; S.served++; pop(222, 100, '+1', '#2a9d58'); snd(1320, 0.08, 'triangle', 0.04); }
   }
 
   // chickens wander
