@@ -1,0 +1,32 @@
+# Christmas Chicken Rush / クリスマス・チキン・ラッシュ
+
+A bilingual (English / Japanese) Christmas arcade game, built in one hour at the Tenchijin Christmas hackathon (17 December 2026).
+
+In Japan, fried chicken is the classic Christmas dinner. Play the Captain: catch chickens, carry them to Tenchijin Fried Chicken, and keep them away from the UFO.
+
+## Play
+
+Open `index.html` in any modern browser, or play online through GitHub Pages once it is enabled for this repository.
+
+## Controls / 操作
+
+| Key | Action |
+| --- | --- |
+| ← → | Move / 移動 |
+| ↑ | Pick up a chicken / チキンを拾う |
+| ↓ | Put down, or deliver at the shop / 置く・お店で届ける |
+| ← → ← → | Mash to escape the UFO beam / 連打でビームから脱出 |
+| P | Pause / 一時停止 |
+| M | Sound on/off / 音のオン・オフ |
+
+Touch buttons appear on phones and tablets.
+
+## Rules / ルール
+
+- 120-second round. Score = customers served − chickens stolen.
+- Every 5 chickens the UFO steals make the snowstorm worse.
+- Santa comes twice (30–60 s and 70–100 s). His present gives a random upgrade (up to ×2 speed, up to +7 chickens), ends the storms and sends the sky into space.
+- Standing under the UFO gets the Captain lifted; mash ← → to escape, or the round ends.
+- A slider on the start screen sets how aggressive the UFO is, from Gentle to Crazy.
+
+The whole game is a single `index.html` with no dependencies besides a Google Font.
