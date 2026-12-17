@@ -29,9 +29,9 @@ Touch buttons appear on phones and tablets.
 
 ## Rules / ルール
 
-- 120-second round. Score = customers served − chickens stolen.
+- 90-second round. Score = customers served − chickens stolen.
 - Every 5 chickens the UFO steals make the snowstorm worse.
-- Santa comes twice (30–60 s and 70–100 s). His present gives a random upgrade (up to ×2 speed, up to +7 chickens), ends the storms and sends the sky into space.
+- Santa comes twice (30–60 s and 65–80 s). His present gives a random upgrade (up to ×2 speed, up to +7 chickens), ends the storms and sends the sky into space.
 - Standing under the UFO gets the Captain lifted; mash ← → to escape, or the round ends.
 - A slider on the start screen sets how aggressive the UFO is, from Gentle to Crazy.
 

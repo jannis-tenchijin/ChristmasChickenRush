@@ -54,9 +54,9 @@ button{font:inherit;cursor:pointer}
     <b>↑</b><span>Pick up a chicken (up to 3) / チキンを拾う（3羽まで）</span>
     <b>↓</b><span>Put down, or deliver at the shop / 置く・お店で届ける</span>
     <b>← → ← →</b><span>Mash to escape the beam! / 連打でビームから脱出！</span>
-    <b>Santa</b><span>Comes twice (30–60 s and 70–100 s). His present gives a random upgrade (up to ×2 speed, +7 chickens) and a trip to space, where no more snow can fall / 2回登場（30〜60秒と70〜100秒）。プレゼントで速さ最大2倍・最大+7羽、そして宇宙へ（もう吹雪は来ない）</span>
+    <b>Santa</b><span>Comes twice (30–60 s and 65–80 s). His present gives a random upgrade (up to ×2 speed, +7 chickens) and a trip to space, where no more snow can fall / 2回登場（30〜60秒と65〜80秒）。プレゼントで速さ最大2倍・最大+7羽、そして宇宙へ（もう吹雪は来ない）</span>
   </div>
-  <p>120 seconds. Score = customers served − chickens stolen. Every 5 stolen make the snowstorm worse. Get abducted and it's over.<br>制限時間120秒。スコア＝お客さん−盗まれたチキン。5羽盗まれるたびに吹雪が強くなる。さらわれたら終了。</p>
+  <p>90 seconds. Score = customers served − chickens stolen. Every 5 stolen make the snowstorm worse. Get abducted and it's over.<br>制限時間90秒。スコア＝お客さん−盗まれたチキン。5羽盗まれるたびに吹雪が強くなる。さらわれたら終了。</p>
   <div class="diff"></div>
   <button id="go">Start / スタート</button>
   <p class="small">Space or Enter also starts · スペースキーでもスタート · P = pause</p>
@@ -124,9 +124,9 @@ function newChicken(x) {
 }
 function fresh(phase) {
   S = {
-    phase, t: 0, time: 120, agg: (diff - 1) / 4, served: 0, stolen: 0, stormN: 0, wind: 0, reason: '', spawnT: 1.5,
+    phase, t: 0, time: 90, agg: (diff - 1) / 4, served: 0, stolen: 0, stormN: 0, wind: 0, reason: '', spawnT: 1.5,
     // Santa visits once at a random moment and drops an upgrade present
-    santaAt: rnd(30, 60), santa2: rnd(70, 100), santa: null, gift: null, up: { spd: 1, cap: 3, got: false },
+    santaAt: rnd(30, 60), santa2: rnd(65, 80), santa: null, gift: null, up: { spd: 1, cap: 3, got: false },
     chef: { x: 300, dir: 1, carry: 0, walk: 0, cap: false, lift: 0, esc: 0, lastD: 0, under: 0, fall: false, ph: 0 },
     ufo: { x: 700, vx: 0, mode: 'hunt', modeT: 5, beam: 0, stun: 2 },
     chickens: [90, 200, 330, 450, 560, 680, 790, 890].map(x => newChicken(x)),
@@ -200,7 +200,7 @@ function end(reason) {
     stolen: ['The UFO took 5 chickens!', 'チキンを5羽盗まれた！'],
     abduct: ['The Captain was abducted!', 'キャプテンがさらわれた！']
   }[reason];
-  const stars = score >= 22 ? '★★★' : score >= 12 ? '★★☆' : score >= 4 ? '★☆☆' : '☆☆☆';
+  const stars = score >= 16 ? '★★★' : score >= 9 ? '★★☆' : score >= 3 ? '★☆☆' : '☆☆☆';
   setTimeout(() => {
     card.innerHTML = `<h1>${R[0]}</h1><h2>${R[1]}</h2><p>Score = customers served − chickens stolen<br>スコア ＝ 提供したお客さん − 盗まれたチキン</p>
       <div class="big">${score}</div><h2>${S.served} − ${S.stolen}　${stars}</h2>
