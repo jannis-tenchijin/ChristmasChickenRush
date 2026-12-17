@@ -32,7 +32,7 @@ Touch buttons appear on phones and tablets.
 - 90-second round. Score = customers served − chickens stolen.
 - Every 5 chickens the UFO steals make the snowstorm worse.
 - Santa comes twice (30–60 s and 65–80 s). His present gives a random upgrade (up to ×2 speed, up to +7 chickens), ends the storms and sends the sky into space.
-- Standing under the UFO gets the Captain lifted; mash ← → to escape, or the round ends.
+- Standing under the UFO gets the Captain lifted; mash ← → to escape. If he is abducted, the game flips into **reverse mode**: you play a chicken catching little Captains and bringing them to the shop for chicken customers. Get abducted again to flip back. / さらわれると逆転モード：チキンになってキャプテンを集めてお店へ。もう一度さらわれると元に戻る。
 - A slider on the start screen sets how aggressive the UFO is, from Gentle to Crazy.
 
 The whole game is a single `index.html` with no dependencies besides a Google Font.

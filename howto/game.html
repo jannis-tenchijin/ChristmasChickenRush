@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christmas Chicken Rush クリスマス・チキン・ラッシュ</title>
-<meta name="claude:search" content="A bilingual Japanese and English Christmas arcade game in a bright, chunky cartoon 2.5D style. A white-suited chef runs along a snowy chicken field, picks up wandering chickens, stacks them, grabs Santa's upgrade present and delivers them to a fried chicken shop where customers in Christmas outfits wait in line. A UFO saucer chases the chef like an arcade ghost, beams up chickens and can abduct the chef unless the player mashes left and right to escape. The final score is customers served minus chickens stolen. A difficulty slider sets how aggressive the UFO is. Every five stolen chickens whip up a snowstorm that slows the chef, and Santa's present ends the storms and turns the sky into outer space with random galaxies and planets.">
+<meta name="claude:search" content="A bilingual Japanese and English Christmas arcade game in a bright, chunky cartoon 2.5D style. A white-suited chef runs along a snowy chicken field, picks up wandering chickens, stacks them, grabs Santa's upgrade present and delivers them to a fried chicken shop where customers in Christmas outfits wait in line. A UFO saucer chases the chef like an arcade ghost, beams up chickens and abducts the chef, flipping the game into a reverse mode where a chicken catches little chefs, unless the player mashes left and right to escape. The final score is customers served minus chickens stolen. A difficulty slider sets how aggressive the UFO is. Every five stolen chickens whip up a snowstorm that slows the chef, and Santa's present ends the storms and turns the sky into outer space with random galaxies and planets.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap" rel="stylesheet">
@@ -56,7 +56,7 @@ button{font:inherit;cursor:pointer}
     <b>← → ← →</b><span>Mash to escape the beam! / 連打でビームから脱出！</span>
     <b>Santa</b><span>Comes twice (30–60 s and 65–80 s). His present gives a random upgrade (up to ×2 speed, +7 chickens) and a trip to space, where no more snow can fall / 2回登場（30〜60秒と65〜80秒）。プレゼントで速さ最大2倍・最大+7羽、そして宇宙へ（もう吹雪は来ない）</span>
   </div>
-  <p>90 seconds. Score = customers served − chickens stolen. Every 5 stolen make the snowstorm worse. Get abducted and it's over.<br>制限時間90秒。スコア＝お客さん−盗まれたチキン。5羽盗まれるたびに吹雪が強くなる。さらわれたら終了。</p>
+  <p>90 seconds. Score = customers served − chickens stolen. Every 5 stolen make the snowstorm worse. Get abducted and the game flips into reverse mode: you become a chicken catching Captains!<br>制限時間90秒。スコア＝お客さん−盗まれたチキン。5羽盗まれるたびに吹雪が強くなる。さらわれると逆転モード：チキンになってキャプテンを集める！</p>
   <div class="diff"></div>
   <button id="go">Start / スタート</button>
   <p class="small">Space or Enter also starts · スペースキーでもスタート · P = pause</p>
@@ -268,6 +268,7 @@ function update(dt) {
   if (S.phase !== 'play') { if (S.phase === 'title') idle(dt); return; }
 
   S.t += dt; S.time -= dt;
+  if (S.flash) S.flash = Math.max(0, S.flash - dt * 1.5);
   if (S.space) S.space.t += dt;
   if (S.time <= 0) { S.time = 0; end('time'); return; }
   const c = S.chef, u = S.ufo, lvl = Math.min(1, S.t / 100);
@@ -282,7 +283,13 @@ function update(dt) {
     if (c.esc >= 1) {
       c.cap = false; c.fall = true; c.under = 0; u.stun = 2.4 - 1.2 * S.agg; u.vx = 0;
       pop(c.x, 400, 'Escaped! 脱出！', '#2a9d58'); snd(200, 0.3, 'square', 0.06, 700);
-    } else if (c.lift >= 1) { c.lift = 1; end('abduct'); return; }
+    } else if (c.lift >= 1) {
+      // abduction swaps roles: the player becomes a chicken catching Captains (and back again)
+      c.cap = false; c.fall = true; c.lift = 1; c.under = 0; c.esc = 0;
+      S.rev = !S.rev; S.flash = 1; u.stun = 2.6; u.vx = 0;
+      pop(640, 300, S.rev ? 'Reverse mode! 逆転モード！' : 'Back to normal! 元に戻った！', '#8338ec');
+      jingle(S.rev ? [1568, 1175, 988, 784, 587] : [587, 784, 988, 1175, 1568]);
+    }
   } else if (c.fall) {
     c.lift -= dt * 3;
     if (c.lift <= 0) { c.lift = 0; c.fall = false; burst(c.x, FRONT, '#fff', 8); }
@@ -697,22 +704,11 @@ function drawChefFace(x, y, s) {
 }
 
 // ---------- characters ----------
-function drawChef(t) {
-  const c = S.chef, u = S.ufo;
-  const lifted = c.lift * (FRONT - 200);
-  const moving = !c.cap && !c.fall && (K.l || K.r) && S.phase === 'play';
-  const bob = moving ? Math.abs(Math.sin(c.walk)) * -6 : Math.sin(c.ph * 3) * 1.5;
-  shadow(c.x, FRONT, 34 * (1 - c.lift * 0.6));
-  g.save();
-  g.translate(c.x, FRONT - lifted + bob);
-  if (c.cap) g.rotate(Math.sin(t * 18) * 0.25);
-  g.save(); g.scale(c.dir, 1);
-  const leg = moving ? Math.sin(c.walk) * 7 : 0;
+function captainBody(dir, leg, up, sw) {
+  g.save(); g.scale(dir, 1);
   shape(R(-14 + leg * 0.3, -24, 11, 22, 4), '#333', 3); shape(R(4 - leg * 0.3, -24, 11, 22, 4), '#333', 3);
   shape(E(-8 + leg, -2, 11, 6), '#111', 3); shape(E(10 - leg, -2, 11, 6), '#111', 3);
   // arms: raised while carrying or flailing in the beam
-  const up = c.carry > 0 || c.cap;
-  const sw = c.cap ? Math.sin(t * 30) * 0.6 : moving ? Math.sin(c.walk) * 0.5 : 0;
   for (const s of [-1, 1]) {
     g.save(); g.translate(s * 24, -62); g.rotate(up ? s * (2.6 + sw * 0.3) : s * 0.25 + sw * s);
     shape(R(-7, 0, 14, 30, 7), '#fafafa', 3); shape(E(0, 32, 7, 7), '#ffd9b8', 3);
@@ -724,8 +720,30 @@ function drawChef(t) {
   for (const by of [-50, -38]) { g.fillStyle = OL; g.beginPath(); g.arc(7, by, 2.5, 0, TAU); g.fill(); }
   g.save(); g.translate(2, -66); drawChefFace(0, 0, 1.05); g.restore();
   g.restore();
+}
+// small Captain for reverse mode: wanders the field, gets carried, beamed up and fried
+function captainMini(x, y, s, dir, t, walking, lift = 0) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  captainBody(dir, walking ? Math.sin(t * 14) * 7 : 0, lift > 0, lift > 0 ? Math.sin(t * 30) * 0.6 : walking ? Math.sin(t * 14) * 0.5 : 0);
+  g.restore();
+}
+function drawChef(t) {
+  const c = S.chef, u = S.ufo;
+  const lifted = c.lift * (FRONT - 200);
+  const moving = !c.cap && !c.fall && (K.l || K.r) && S.phase === 'play';
+  const bob = moving ? Math.abs(Math.sin(c.walk)) * -6 : Math.sin(c.ph * 3) * 1.5;
+  shadow(c.x, FRONT, 34 * (1 - c.lift * 0.6));
+  g.save();
+  g.translate(c.x, FRONT - lifted + bob);
+  if (c.cap) g.rotate(Math.sin(t * 18) * 0.25);
+  const leg = moving ? Math.sin(c.walk) * 7 : 0;
+  const up = c.carry > 0 || c.cap;
+  const sw = c.cap ? Math.sin(t * 30) * 0.6 : moving ? Math.sin(c.walk) * 0.5 : 0;
+  if (S.rev) drawChicken(0, 0, 2.1, c.dir, t, false, false, c.cap || moving ? 0.3 : 0);   // reverse mode: you are a chicken
+  else captainBody(c.dir, leg, up, sw);
   // stack of carried chickens
-  for (let i = 0; i < c.carry; i++) drawChicken(Math.sin(t * 6 + i) * (3 + i), -128 - i * (c.carry > 4 ? 22 : 30), 0.75, c.dir, t + i, false, true);
+  if (S.rev) for (let i = 0; i < c.carry; i++) captainMini(Math.sin(t * 6 + i) * (3 + i), -112 - i * (c.carry > 4 ? 40 : 52), 0.5, c.dir, t + i, false, 0.5);
+  else for (let i = 0; i < c.carry; i++) drawChicken(Math.sin(t * 6 + i) * (3 + i), -128 - i * (c.carry > 4 ? 22 : 30), 0.75, c.dir, t + i, false, true);
   g.restore();
   // hints
   if (c.cap) {
@@ -754,19 +772,7 @@ function drawChicken(x, y, s, dir, t, peck, carried, lift = 0) {
   if (lift > 0) { g.fillStyle = '#fff'; g.beginPath(); g.arc(hx + 4, hy - 3, 1, 0, TAU); g.fill(); }
   g.restore();
 }
-function drawCustomer(k, t) {
-  const L = LOOKS[k.look % LOOKS.length], z = 0.8, s = zs(z) * 0.95, y = zy(z) + 4;
-  const hop = k.st === 'happy' ? -Math.abs(Math.sin(k.t * 12)) * 14 : k.st === 'leave' ? -Math.abs(Math.sin(k.t * 10)) * 4 : Math.sin(t * 2 + k.look) * 1.5;
-  shadow(k.x, y, 22 * s);
-  g.save(); g.translate(k.x, y + hop); g.scale(s, s);
-  shape(R(-10, -16, 8, 16, 3), '#333', 2.5); shape(R(3, -16, 8, 16, 3), '#333', 2.5);
-  shape(R(-20, -52, 40, 40, 14), L.coat, 4);
-  shape(R(-18, -54, 36, 9, 4), '#fff', 3);
-  shape(E(0, -72, 19, 18), L.skin, 4);
-  g.fillStyle = OL;
-  for (const ex of [-6, 6]) { g.beginPath(); g.ellipse(ex, -73, 2.5, 3.5, 0, 0, TAU); g.fill(); }
-  g.lineWidth = 2.5; g.strokeStyle = OL; g.beginPath(); g.arc(0, -66, 5, 0.2, Math.PI - 0.2); g.stroke();
-  g.fillStyle = 'rgba(255,110,110,.45)'; for (const ex of [-11, 11]) { g.beginPath(); g.arc(ex, -67, 3.5, 0, TAU); g.fill(); }
+function drawHat(L) {
   if (L.hat === 'santa' || L.hat === 'elf') {
     const col = L.hat === 'santa' ? '#e63946' : '#2a9d58';
     shape(() => { g.moveTo(-17, -84); g.quadraticCurveTo(0, -122, 22, -104); g.lineTo(17, -84); g.closePath(); }, col, 3.5);
@@ -780,6 +786,27 @@ function drawCustomer(k, t) {
     shape(() => { g.ellipse(0, -84, 19, 13, 0, Math.PI, 0); g.closePath(); }, '#fff', 3.5);
     shape(R(-20, -88, 40, 8, 4), '#e63946', 3); shape(E(0, -99, 6, 6), '#e63946', 2.5);
   }
+}
+function drawCustomer(k, t) {
+  const L = LOOKS[k.look % LOOKS.length], z = 0.8, s = zs(z) * 0.95, y = zy(z) + 4;
+  const hop = k.st === 'happy' ? -Math.abs(Math.sin(k.t * 12)) * 14 : k.st === 'leave' ? -Math.abs(Math.sin(k.t * 10)) * 4 : Math.sin(t * 2 + k.look) * 1.5;
+  shadow(k.x, y, 22 * s);
+  g.save(); g.translate(k.x, y + hop); g.scale(s, s);
+  if (S.rev) {
+    drawChicken(0, 0, 1.45, -1, t + k.look, false, false);
+    g.save(); g.translate(-20, -52); g.scale(0.8, 0.8); g.translate(0, 72); drawHat(L); g.restore();
+    if (k.st !== 'wait') bucket(-30, -24, 0.9);
+    g.restore(); return;
+  }
+  shape(R(-10, -16, 8, 16, 3), '#333', 2.5); shape(R(3, -16, 8, 16, 3), '#333', 2.5);
+  shape(R(-20, -52, 40, 40, 14), L.coat, 4);
+  shape(R(-18, -54, 36, 9, 4), '#fff', 3);
+  shape(E(0, -72, 19, 18), L.skin, 4);
+  g.fillStyle = OL;
+  for (const ex of [-6, 6]) { g.beginPath(); g.ellipse(ex, -73, 2.5, 3.5, 0, 0, TAU); g.fill(); }
+  g.lineWidth = 2.5; g.strokeStyle = OL; g.beginPath(); g.arc(0, -66, 5, 0.2, Math.PI - 0.2); g.stroke();
+  g.fillStyle = 'rgba(255,110,110,.45)'; for (const ex of [-11, 11]) { g.beginPath(); g.arc(ex, -67, 3.5, 0, TAU); g.fill(); }
+  drawHat(L);
   if (k.st !== 'wait') bucket(24, -24, 0.9);
   g.restore();
 }
@@ -816,6 +843,7 @@ function drawHUD() {
     shape(R(18, 76, 250, 40, 20), '#fff', 4); present(44, 108, 0.6, 0);
     text(`×${S.up.spd.toFixed(1)}  max ${S.up.cap}`, 70, 96, 17, '#e63946', '#fff', 'left');
   }
+  if (S.rev) { shape(R(VW / 2 - 140, 76, 280, 40, 20), '#fff', 4); text('Reverse mode 逆転モード', VW / 2, 96, 17, '#8338ec', '#fff'); }
   pill(VW / 2 - 80, 160);
   const s = Math.ceil(S.time), low = S.time < 10 && S.phase === 'play';
   text(`${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`, VW / 2, 43, 32, low ? '#e63946' : OL, '#fff');
@@ -845,7 +873,8 @@ function draw(t) {
     const sc = zs(ch.z), cx = zx(ch.x, ch.z), cy = zy(ch.z), ly = ch.lift * (cy - 200);
     shadow(cx, cy, 20 * sc * (1 - ch.lift * 0.7));
     const p = ch.pop > 0 ? 1 - ch.pop / 0.4 : 1;
-    drawChicken(cx, cy - ly - Math.abs(Math.sin(ch.ph * 9)) * (ch.st === 'walk' && !ch.lift ? 3 : 0), sc * p, ch.dir, ch.ph, ch.st === 'peck' && !ch.lift && Math.sin(ch.ph * 8) > 0, false, ch.lift);
+    if (S.rev) captainMini(cx, cy - ly - Math.abs(Math.sin(ch.ph * 9)) * (ch.st === 'walk' && !ch.lift ? 3 : 0), sc * p * 0.6, ch.dir, ch.ph, ch.st === 'walk' && !ch.lift, ch.lift);
+    else drawChicken(cx, cy - ly - Math.abs(Math.sin(ch.ph * 9)) * (ch.st === 'walk' && !ch.lift ? 3 : 0), sc * p, ch.dir, ch.ph, ch.st === 'peck' && !ch.lift && Math.sin(ch.ph * 8) > 0, false, ch.lift);
   }
   drawSanta(t);
   drawChef(t);
@@ -863,6 +892,7 @@ function draw(t) {
   g.fillStyle = 'rgba(255,255,255,.9)'; g.globalAlpha = S.space ? Math.max(0, 1 - S.space.t / 1.5) : 1;
   for (let i = 0; i < 90 + st * 85; i++) { const f = snow[i]; g.beginPath(); g.arc(f.x, f.y, f.r * (1 + st * 0.3), 0, TAU); g.fill(); }
   g.globalAlpha = 1;
+  if (S.flash) { g.fillStyle = `rgba(255,255,255,${S.flash})`; g.fillRect(0, 0, VW, VH); }
   drawHUD();
 }
 let last = performance.now();
