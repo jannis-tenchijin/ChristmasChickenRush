@@ -2,7 +2,7 @@
 
 A bilingual (English / Japanese) Christmas arcade game, built in one hour at the Tenchijin Christmas hackathon (17 December 2026).
 
-**[▶ Play in your browser](https://jannis-tenchijin.github.io/ChristmasChickenRush/)**
+**[▶ Play in your browser](https://jannis-tenchijin.github.io/ChristmasChickenRush/)** · **[How to play / 遊び方](https://jannis-tenchijin.github.io/ChristmasChickenRush/howto/)**
 
 In Japan, fried chicken is the classic Christmas dinner. Play the Captain: catch chickens, carry them to Tenchijin Fried Chicken, and keep them away from the UFO.
 
@@ -11,6 +11,8 @@ In Japan, fried chicken is the classic Christmas dinner. Play the Captain: catch
 **[▶ Play Christmas Chicken Rush / ゲームで遊ぶ](https://jannis-tenchijin.github.io/ChristmasChickenRush/)**
 
 You can also download `index.html` and open it in any modern browser.
+
+The one-minute how-to-play guide (Japanese) shows every rule as a looping animation of the real game: **[遊び方](https://jannis-tenchijin.github.io/ChristmasChickenRush/howto/)** (`howto/`).
 
 ## Controls / 操作
 
