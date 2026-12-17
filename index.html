@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Christmas Chicken Rush クリスマス・チキン・ラッシュ</title>
-<meta name="claude:search" content="A bilingual Japanese and English Christmas arcade game in a bright, chunky cartoon 2.5D style. A white-suited chef runs along a snowy chicken field, picks up wandering chickens, stacks them, grabs Santa's upgrade present and delivers them to a fried chicken shop where customers in Christmas outfits wait in line. A UFO saucer chases the chef like an arcade ghost, beams up chickens and abducts the chef, flipping the game into a reverse mode where a chicken catches little chefs, unless the player mashes left and right to escape. The final score is customers served minus chickens stolen. A difficulty slider sets how aggressive the UFO is. Every five stolen chickens whip up a snowstorm that slows the chef, and Santa's present ends the storms and turns the sky into outer space with random galaxies and planets.">
+<title>クリスマス・チキン・ラッシュ</title>
+<meta name="claude:search" content="A Japanese-language Christmas arcade game in a bright, chunky cartoon 2.5D style. A white-suited chef runs along a snowy chicken field, picks up wandering chickens, stacks them, grabs Santa's upgrade present and delivers them to a fried chicken shop where customers in Christmas outfits wait in line. A UFO saucer chases the chef like an arcade ghost, beams up chickens and abducts the chef, flipping the game into a reverse mode where a chicken catches little chefs, unless the player mashes left and right to escape; a second abduction turns you into an ordinary-looking chicken fleeing the UFO and a computer-controlled chef. The final score is customers served minus chickens stolen. A difficulty slider sets how aggressive the UFO is. Every five stolen chickens whip up a snowstorm that slows the chef, and Santa's present ends the storms and turns the sky into outer space with random galaxies and planets.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap" rel="stylesheet">
@@ -44,28 +44,27 @@ button{font:inherit;cursor:pointer}
 </style>
 </head>
 <body>
-<div id="wrap"><canvas id="c" width="1280" height="720" aria-label="Game screen"></canvas></div>
+<div id="wrap"><canvas id="c" width="1280" height="720" aria-label="ゲーム画面"></canvas></div>
 <div id="panel"><div id="card">
-  <h1>Christmas Chicken Rush</h1>
-  <h2>クリスマス・チキン・ラッシュ</h2>
-  <p>In Japan, fried chicken is the classic Christmas dinner. Help the Captain catch chickens and bring them to the shop before the UFO beams them up.<br>日本ではクリスマスにフライドチキンが定番。UFOに連れ去られる前に、キャプテンがチキンを集めてお店に届けよう！</p>
+  <h1>クリスマス・チキン・ラッシュ</h1>
+  <p>日本ではクリスマスにフライドチキンが定番。UFOに連れ去られる前に、キャプテンがチキンを集めてお店に届けよう！</p>
   <div class="keys">
-    <b>← →</b><span>Move / 移動</span>
-    <b>↑</b><span>Pick up a chicken (up to 3) / チキンを拾う（3羽まで）</span>
-    <b>↓</b><span>Put down, or deliver at the shop / 置く・お店で届ける</span>
-    <b>← → ← →</b><span>Mash to escape the beam! / 連打でビームから脱出！</span>
-    <b>Santa</b><span>Comes twice (30–60 s and 65–80 s). His present gives a random upgrade (up to ×2 speed, +7 chickens) and a trip to space, where no more snow can fall / 2回登場（30〜60秒と65〜80秒）。プレゼントで速さ最大2倍・最大+7羽、そして宇宙へ（もう吹雪は来ない）</span>
+    <b>← →</b><span>移動</span>
+    <b>↑</b><span>チキンを拾う（3羽まで）</span>
+    <b>↓</b><span>置く・お店で届ける</span>
+    <b>← → ← →</b><span>連打でビームから脱出！</span>
+    <b>サンタ</b><span>2回登場（30〜60秒と65〜80秒）。プレゼントで速さ最大2倍・最大+7羽、そして宇宙へ（もう吹雪は来ない）</span>
   </div>
-  <p>90 seconds. Score = customers served − chickens stolen. Every 5 stolen make the snowstorm worse. Get abducted and the game flips into reverse mode: you become a chicken catching Captains!<br>制限時間90秒。スコア＝お客さん−盗まれたチキン。5羽盗まれるたびに吹雪が強くなる。さらわれると逆転モード：チキンになってキャプテンを集める！</p>
+  <p>制限時間90秒。スコア＝お客さん−盗まれたチキン。5羽盗まれるたびに吹雪が強くなる。さらわれると逆転モード：チキンになってキャプテンを集める！チキンでさらわれると、UFOとキャプテンから逃げる！</p>
   <div class="diff"></div>
-  <button id="go">Start / スタート</button>
-  <p class="small">Space or Enter also starts · スペースキーでもスタート · P = pause</p>
+  <button id="go">スタート</button>
+  <p class="small">スペースキーでもスタート · Pで一時停止</p>
 </div></div>
 <div id="pad">
-  <div><button data-k="l" aria-label="Left">◀</button><button data-k="r" aria-label="Right">▶</button></div>
-  <div><button data-k="d" aria-label="Put down">▼</button><button data-k="u" aria-label="Pick up">▲</button></div>
+  <div><button data-k="l" aria-label="左">◀</button><button data-k="r" aria-label="右">▶</button></div>
+  <div><button data-k="d" aria-label="置く">▼</button><button data-k="u" aria-label="拾う">▲</button></div>
 </div>
-<button id="mute" aria-label="Sound on or off">♪</button>
+<button id="mute" aria-label="音のオン・オフ">♪</button>
 <script>
 {
 // ---------- setup ----------
@@ -110,7 +109,7 @@ const LOOKS = [
   { hat: 'deer', coat: '#8d5a3b', skin: '#ffe0c4' }, { hat: 'beanie', coat: '#3a86ff', skin: '#c68642' },
   { hat: 'santa', coat: '#ffbe0b', skin: '#e0ac69' }, { hat: 'beanie', coat: '#ff70a6', skin: '#ffd9b8' },
   { hat: 'elf', coat: '#8338ec', skin: '#ffe0c4' }, { hat: 'deer', coat: '#fb5607', skin: '#8d5524' }];
-const DIFF = [['Gentle', 'やさしい'], ['Easy', 'かんたん'], ['Normal', 'ふつう'], ['Hard', 'むずかしい'], ['Crazy', 'おに']];
+const DIFF = [['やさしい'], ['かんたん'], ['ふつう'], ['むずかしい'], ['おに']];
 let diff = 3;
 try { diff = Math.min(5, Math.max(1, +localStorage.getItem('ccr-diff') || 3)); } catch (e) {}
 let best = 0;
@@ -150,7 +149,7 @@ function act(k, down) {
 function bindDiff() {
   const box = card.querySelector('.diff');
   if (!box) return;
-  box.innerHTML = '<label for="diff">UFO difficulty<br>UFOの強さ</label><input type="range" id="diff" min="1" max="5" step="1"><span id="diffName"></span>';
+  box.innerHTML = '<label for="diff">UFOの強さ</label><input type="range" id="diff" min="1" max="5" step="1"><span id="diffName"></span>';
   const el = box.querySelector('#diff'), nm = box.querySelector('#diffName');
   const show = () => { nm.textContent = DIFF[diff - 1].join(' / '); };
   el.value = diff; show();
@@ -185,7 +184,7 @@ function start() {
 function togglePause() {
   if (S.phase === 'play') {
     S.phase = 'pause';
-    card.innerHTML = '<h1>Paused</h1><h2>一時停止</h2><button id="go">Resume / 再開</button>';
+    card.innerHTML = '<h1>一時停止</h1><button id="go">再開</button>';
     card.querySelector('#go').addEventListener('click', start);
     panel.style.display = '';
   } else if (S.phase === 'pause') start();
@@ -196,20 +195,22 @@ function end(reason) {
   const newBest = score > best;
   if (newBest) { best = score; try { localStorage.setItem('ccr-score', best); } catch (e) {} }
   const R = {
-    time: ["Time's up!", 'タイムアップ！'],
-    stolen: ['The UFO took 5 chickens!', 'チキンを5羽盗まれた！'],
-    abduct: ['The Captain was abducted!', 'キャプテンがさらわれた！']
+    time: 'タイムアップ！',
+    stolen: 'チキンを5羽盗まれた！',
+    abduct: 'キャプテンがさらわれた！',
+    fried: 'フライドチキンにされた！',
+    ufo: 'UFOに連れ去られた！'
   }[reason];
   const stars = score >= 16 ? '★★★' : score >= 9 ? '★★☆' : score >= 3 ? '★☆☆' : '☆☆☆';
   setTimeout(() => {
-    card.innerHTML = `<h1>${R[0]}</h1><h2>${R[1]}</h2><p>Score = customers served − chickens stolen<br>スコア ＝ 提供したお客さん − 盗まれたチキン</p>
+    card.innerHTML = `<h1>${R}</h1><p>スコア ＝ 提供したお客さん − 盗まれたチキン</p>
       <div class="big">${score}</div><h2>${S.served} − ${S.stolen}　${stars}</h2>
-      <p>${newBest ? 'New best! 新記録！' : 'Best · ベスト: ' + best} · ${DIFF[diff - 1].join(' / ')}</p>
-      <div class="diff"></div><button id="go">Play again / もう一度</button><p class="small">Space / スペース</p>`;
+      <p>${newBest ? '新記録！' : 'ベスト: ' + best} · ${DIFF[diff - 1].join(' / ')}</p>
+      <div class="diff"></div><button id="go">もう一度</button><p class="small">スペースキーでもスタート</p>`;
     card.querySelector('#go').addEventListener('click', start);
     bindDiff();
     panel.style.display = '';
-  }, reason === 'abduct' ? 1200 : 500);
+  }, reason === 'time' ? 500 : 1200);
   snd(reason === 'time' ? 660 : 300, 0.6, 'triangle', 0.08, reason === 'time' ? 990 : 80);
 }
 
@@ -219,6 +220,7 @@ function burst(x, y, color, n = 8) {
   for (let i = 0; i < n; i++) S.fx.push({ k: 'p', x, y, vx: rnd(-160, 160), vy: rnd(-260, -60), color, t: 0, r: rnd(3, 6) });
 }
 function pickUp() {
+  if (S.flee) return;
   const c = S.chef;
   if (c.cap || c.fall || c.carry >= S.up.cap) return;
   let bestC = null, bd = 60;
@@ -227,18 +229,19 @@ function pickUp() {
     if (d < bd && ch.lift < 0.7 && ch.pop <= 0) { bd = d; bestC = ch; }
   }
   if (!bestC) { snd(150, 0.08, 'square', 0.03); return; }
-  if (S.ufo.beam === bestC.id) { S.ufo.beam = 0; S.ufo.stun = 0.8; pop(c.x, 430, 'Saved! セーフ！', '#2a9d58'); }
+  if (S.ufo.beam === bestC.id) { S.ufo.beam = 0; S.ufo.stun = 0.8; pop(c.x, 430, 'セーフ！', '#2a9d58'); }
   S.chickens = S.chickens.filter(ch => ch !== bestC);
   c.carry++;
   burst(bestC.x, FRONT - 30, '#fff', 6);
   snd(520, 0.08, 'square', 0.05, 880);
 }
 function putDown() {
+  if (S.flee) return;
   const c = S.chef;
   if (c.cap || c.fall || !c.carry) return;
   if (c.x >= SHOP_X) {
     for (let i = 0; i < c.carry; i++) S.fry.push({ t: 0 });
-    pop(c.x, 440, `+${c.carry} Delivered! お届け！`, '#e63946');
+    pop(c.x, 440, `+${c.carry} お届け！`, '#e63946');
     burst(c.x, 470, '#ffd166', 12);
     c.carry = 0; jingle([784, 988, 1175]);
   } else {
@@ -280,19 +283,24 @@ function update(dt) {
     c.x += (u.x - c.x) * Math.min(1, dt * 3);
     if (c.esc >= 1) {
       c.cap = false; c.fall = true; c.under = 0; u.stun = 2.4 - 1.2 * S.agg; u.vx = 0;
-      pop(c.x, 400, 'Escaped! 脱出！', '#2a9d58'); snd(200, 0.3, 'square', 0.06, 700);
+      pop(c.x, 400, '脱出！', '#2a9d58'); snd(200, 0.3, 'square', 0.06, 700);
     } else if (c.lift >= 1) {
-      // abduction swaps roles: the player becomes a chicken catching Captains (and back again)
-      c.cap = false; c.fall = true; c.lift = 1; c.under = 0; c.esc = 0;
-      S.rev = !S.rev; S.flash = 1; u.stun = 2.6; u.vx = 0;
-      pop(640, 300, S.rev ? 'Reverse mode! 逆転モード！' : 'Back to normal! 元に戻った！', '#8338ec');
-      jingle(S.rev ? [1568, 1175, 988, 784, 587] : [587, 784, 988, 1175, 1568]);
+      // abduction cycles the modes: Captain -> chicken catching Captains -> chicken on the run -> game over
+      if (S.flee) { c.lift = 1; end('ufo'); return; }
+      c.cap = false; c.fall = true; c.lift = 1; c.under = 0; c.esc = 0; c.carry = 0;
+      if (S.rev) {
+        S.rev = false; S.flee = true; S.fleeT = 0; S.fleeAge = 0;
+        S.npc = { x: c.x > 540 ? 80 : 1000, dir: 1, carry: 0, walk: 0, grab: false, moving: false };
+      } else S.rev = true;
+      S.flash = 1; u.stun = 2.6; u.vx = 0;
+      pop(640, 300, S.flee ? '逃げろ！' : '逆転モード！', S.flee ? '#e63946' : '#8338ec');
+      jingle(S.flee ? [784, 784, 1568, 784, 1568] : [1568, 1175, 988, 784, 587]);
     }
   } else if (c.fall) {
     c.lift -= dt * 3;
     if (c.lift <= 0) { c.lift = 0; c.fall = false; burst(c.x, FRONT, '#fff', 8); }
   } else {
-    const d = (K.r ? 1 : 0) - (K.l ? 1 : 0);
+    const d = S.npc?.grab ? 0 : (K.r ? 1 : 0) - (K.l ? 1 : 0);
     if (d) { c.dir = d; c.walk += dt * 14; }
     // load slows the chef down to 60% when full, whatever the capacity
     const spd = 330 * S.up.spd * (1 - 0.4 * c.carry / S.up.cap) * [1, 0.65, 0.42][storm()];
@@ -300,6 +308,14 @@ function update(dt) {
   }
   c.ph += dt;
   updateSanta(dt, c);
+  updateNpc(dt, c);
+  if (S.phase !== 'play') return;
+  // on the run: +1 point for every 3 seconds you stay free
+  if (S.flee) S.fleeAge = (S.fleeAge || 0) + dt;
+  if (S.flee && !S.npc?.grab) {
+    S.fleeT += dt;
+    if (S.fleeT >= 3) { S.fleeT -= 3; S.served++; pop(222, 100, '+1', '#2a9d58');   // shown by the score, so it doesn't give away which chicken is you snd(1320, 0.08, 'triangle', 0.04); }
+  }
 
   // chickens wander
   for (const ch of S.chickens) {
@@ -333,11 +349,11 @@ function update(dt) {
     else {
       ch.lift += dt / (2.3 - 1.0 * S.agg); ch.x += (u.x - ch.x) * Math.min(1, dt * 3);
       if (ch.lift >= 1) {
-        S.chickens = S.chickens.filter(h => h !== ch); S.stolen++; u.beam = 0; u.stun = 1.6 - 0.8 * S.agg;
-        pop(u.x, 260, 'Stolen! 盗まれた！', '#e63946'); snd(900, 0.4, 'sawtooth', 0.04, 120);
+        S.chickens = S.chickens.filter(h => h !== ch); if (!S.flee) S.stolen++; u.beam = 0; u.stun = 1.6 - 0.8 * S.agg;
+        pop(u.x, 260, '盗まれた！', '#e63946'); snd(900, 0.4, 'sawtooth', 0.04, 120);
         const before = storm(); S.stormN = (S.stormN || 0) + 1;
         if (storm() > before) {
-          pop(640, 200, storm() === 1 ? 'Snowstorm! 吹雪！' : 'Blizzard! 大吹雪！', '#3a86ff');
+          pop(640, 200, storm() === 1 ? '吹雪！' : '大吹雪！', '#3a86ff');
           snd(180, 1.2, 'sawtooth', 0.04, 90);
         }
       }
@@ -358,7 +374,7 @@ function update(dt) {
   u.x = Math.max(50, Math.min(950, u.x));
 
   // standing under the UFO too long gets the chef lifted
-  if (!c.cap && !c.fall && !u.beam && u.stun <= 0 && Math.abs(u.x - c.x) < 40) {
+  if (!c.cap && !c.fall && !S.npc?.grab && !u.beam && u.stun <= 0 && Math.abs(u.x - c.x) < 40) {
     c.under += dt;
     if (c.under > 1.3 - 0.7 * S.agg) {
       c.cap = true; c.lift = 0; c.esc = 0; u.vx = 0;
@@ -378,8 +394,8 @@ function update(dt) {
     S.fly.shift();
     const front = S.cust.find(k => k.st === 'wait');
     if (front) {
-      front.st = 'happy'; front.t = 0; S.served++;
-      pop(front.x, 440, 'Merry Xmas! +1', '#e63946'); burst(front.x, 480, '#ffbe0b', 10);
+      front.st = 'happy'; front.t = 0; if (!S.flee) S.served++;
+      pop(front.x, 440, S.flee ? 'メリークリスマス！' : 'メリークリスマス！ +1', '#e63946'); burst(front.x, 480, '#ffbe0b', 10);
       jingle([1047, 1319, 1568]);
       S.cust.push({ look: (S.served + 3) % LOOKS.length, x: 1350, st: 'wait', t: 0 });
     }
@@ -392,7 +408,7 @@ function updateSanta(dt, c) {
     const dir = Math.random() < 0.5 ? 1 : -1;
     S.santa = { x: dir > 0 ? -220 : VW + 220, dir, dropX: rnd(120, 880), dropped: false };
     S.santaAt = S.santa2 > 0 ? S.santa2 : -1; S.santa2 = -1;   // queue the second visit
-    pop(640, 150, 'Ho ho ho! サンタが来た！', '#e63946');
+    pop(640, 150, 'ホッホッホー！サンタが来た！', '#e63946');
     jingle([659, 659, 659, 0, 659, 659, 659]);
   }
   const s = S.santa;
@@ -418,10 +434,9 @@ function updateSanta(dt, c) {
     if (spd < 1.3 && extra < 2) Math.random() < 0.5 ? (spd = rnd(1.4, 2).toFixed(1) * 1) : (extra = 2 + Math.floor(Math.random() * 6));
     // keep the better value if a second present ever arrives
     S.up = { spd: Math.max(S.up.spd, spd), cap: Math.max(S.up.cap, 3 + extra), got: true };
-    if (storm()) pop(640, 200, 'The storm clears! 吹雪がやんだ！', '#2a9d58');
+    if (storm()) pop(640, 200, '吹雪がやんだ！', '#2a9d58');
     S.stormN = 0; S.noStorm = true;
-    if (!S.space) { S.space = makeSpace(); pop(640, 240, 'Blast off to space! 宇宙へ！', '#8338ec'); }
-    pop(c.x, 380, `Speed ×${spd.toFixed(1)}  Carry +${extra}!`, '#e63946');
+    if (!S.space) { S.space = makeSpace(); pop(640, 240, '宇宙へ！', '#8338ec'); }
     pop(c.x, 412, `スピード×${spd.toFixed(1)}　+${extra}羽！`, '#e63946');
     burst(c.x, FRONT - 60, '#ffd60a', 18); burst(c.x, FRONT - 60, '#e63946', 10);
     jingle([784, 988, 1175, 1568, 1976]);
@@ -471,9 +486,54 @@ function drawSanta(t) {
       // little parachute
       g.strokeStyle = OL; g.lineWidth = 2; g.beginPath(); g.moveTo(gf.x - 18, gf.y - 34); g.lineTo(gf.x - 30, gf.y - 70); g.moveTo(gf.x + 18, gf.y - 34); g.lineTo(gf.x + 30, gf.y - 70); g.stroke();
       shape(() => { g.ellipse(gf.x, gf.y - 70, 38, 26, 0, Math.PI, 0); g.closePath(); }, '#fff', 3.5);
-    } else { shadow(gf.x, gf.y + 4, 24); text('Get! ゲット！', gf.x, gf.y - 70 + Math.sin(t * 6) * 4, 16, '#ffd60a'); }
+    } else { shadow(gf.x, gf.y + 4, 24); text('ゲット！', gf.x, gf.y - 70 + Math.sin(t * 6) * 4, 16, '#ffd60a'); }
     present(gf.x, gf.y + (gf.landed ? -Math.abs(Math.sin(t * 5)) * 5 : 0), 1, t);
   }
+}
+// computer-controlled Captain in run-away mode: collects chickens, chases the player, carries catches to the shop
+function updateNpc(dt, c) {
+  const n = S.npc;
+  if (!n) return;
+  const SHOP = 1040, spd = 170 + 90 * S.agg;
+  let tx = n.x;
+  if (n.grab || n.carry >= 3) tx = SHOP;
+  else if (!c.cap && !c.fall && Math.abs(c.x - n.x) < 320) tx = c.x;
+  else {
+    let bd = 1e9;
+    for (const ch of S.chickens) {
+      const d = Math.abs(ch.x - n.x);
+      if (ch.pop <= 0 && ch.lift <= 0 && d < bd) { bd = d; tx = ch.x; }
+    }
+    if (bd === 1e9 && n.carry) tx = SHOP;
+  }
+  const d = tx - n.x;
+  n.moving = Math.abs(d) > 4;
+  if (n.moving) { n.dir = Math.sign(d); n.x += n.dir * Math.min(Math.abs(d), spd * dt); n.walk += dt * 14; }
+  if (!n.grab && n.carry < 3) {
+    const ch = S.chickens.find(h => h.pop <= 0 && h.lift <= 0 && Math.abs(h.x - n.x) < 18);
+    if (ch) { S.chickens = S.chickens.filter(h => h !== ch); n.carry++; snd(420, 0.08, 'square', 0.03, 700); }
+  }
+  if (!n.grab && !c.cap && !c.fall && Math.abs(c.x - n.x) < 26) {
+    n.grab = true; c.under = 0;
+    pop(n.x, 380, 'つかまった！', '#e63946'); snd(220, 0.4, 'square', 0.06, 110);
+  }
+  if (n.grab) c.x = n.x;
+  if (Math.abs(n.x - SHOP) < 6) {
+    if (n.grab) { end('fried'); return; }
+    for (let i = 0; i < n.carry; i++) S.fry.push({ t: 0 });
+    n.carry = 0;
+  }
+}
+function drawNpc(t) {
+  const n = S.npc;
+  if (!n) return;
+  const y = FRONT - 4, bob = n.moving ? -Math.abs(Math.sin(n.walk)) * 6 : 0;
+  shadow(n.x, y, 34);
+  g.save(); g.translate(n.x, y + bob);
+  captainBody(n.dir, n.moving ? Math.sin(n.walk) * 7 : 0, n.carry > 0 || n.grab, n.moving ? Math.sin(n.walk) * 0.5 : 0);
+  for (let i = 0; i < n.carry; i++) drawChicken(Math.sin(t * 6 + i) * 3, -128 - i * 30, 0.75, n.dir, t + i, false, true);
+  if (n.grab) drawChicken(Math.sin(t * 6) * 3, -128 - n.carry * 30, 0.75, n.dir, t, false, true);   // carried like any other chicken
+  g.restore();
 }
 function updateCustomers(dt) {
   let i = 0;
@@ -717,8 +777,28 @@ function captainMini(x, y, s, dir, t, walking, lift = 0) {
   captainBody(dir, walking ? Math.sin(t * 14) * 7 : 0, lift > 0, lift > 0 ? Math.sin(t * 30) * 0.6 : walking ? Math.sin(t * 14) * 0.5 : 0);
   g.restore();
 }
+// run-away mode: same size, depth and look as the field chickens; only a small arrow for the first 5 seconds
+function drawFleeChicken(t) {
+  const c = S.chef, z = 0.91, sc = zs(z), py = zy(z);
+  const moving = !c.cap && !c.fall && (K.l || K.r);
+  const ly = c.lift * (py - 200), bob = moving ? Math.abs(Math.sin(c.ph * 9)) * 3 : 0;
+  shadow(c.x, py, 20 * sc * (1 - c.lift * 0.7));
+  drawChicken(c.x, py - ly - bob, sc, c.dir, c.ph, false, false, c.cap ? Math.max(0.01, c.lift) : 0);
+  if (S.fleeAge < 5 && !c.cap) {
+    g.globalAlpha = 0.55 + Math.sin(t * 8) * 0.45;
+    text('▼', c.x, py - ly - 66 * sc, 18, '#ffd166');
+    g.globalAlpha = 1;
+  }
+  if (c.cap) {
+    text('← → 連打！', c.x, py - ly - 110, 24, '#ffd166');
+    shape(R(c.x - 60, py - ly - 92, 120, 14, 7), '#fff', 3);
+    shape(R(c.x - 60, py - ly - 92, 120 * Math.min(1, c.esc), 14, 7), '#2a9d58', 3);
+  }
+}
 function drawChef(t) {
   const c = S.chef, u = S.ufo;
+  if (S.npc?.grab) return;   // drawn in the Captain's arms instead
+  if (S.flee) { drawFleeChicken(t); return; }
   const lifted = c.lift * (FRONT - 200);
   const moving = !c.cap && !c.fall && (K.l || K.r) && S.phase === 'play';
   const bob = moving ? Math.abs(Math.sin(c.walk)) * -6 : Math.sin(c.ph * 3) * 1.5;
@@ -737,13 +817,13 @@ function drawChef(t) {
   g.restore();
   // hints
   if (c.cap) {
-    text('← → MASH! 連打！', c.x, FRONT - lifted - 170, 24, '#ffd166');
+    text('← → 連打！', c.x, FRONT - lifted - 170, 24, '#ffd166');
     shape(R(c.x - 60, FRONT - lifted - 150, 120, 14, 7), '#fff', 3);
     shape(R(c.x - 60, FRONT - lifted - 150, 120 * Math.min(1, c.esc), 14, 7), '#2a9d58', 3);
   } else if (c.under > 0.15 && S.phase === 'play') text('!', c.x, FRONT - 150, 34 + c.under * 20, '#e63946');
   if (c.carry && c.x < SHOP_X && S.phase === 'play') {
     const a = 0.6 + Math.sin(t * 6) * 0.4;
-    g.globalAlpha = a; text('↓ Drop here / ここで↓', 1025, 655, 18, '#ffd166'); g.globalAlpha = 1;
+    g.globalAlpha = a; text('↓ ここで置く', 1025, 655, 18, '#ffd166'); g.globalAlpha = 1;
   }
 }
 function drawChicken(x, y, s, dir, t, peck, carried, lift = 0) {
@@ -827,20 +907,20 @@ function drawUFO(t) {
 function drawHUD() {
   const pill = (x, w) => shape(R(x, 16, w, 52, 26), '#fff', 4);
   pill(18, 250); bucket(56, 60, 0.85);
-  text('Served', 140, 32, 14, OL, '#fff'); text('提供', 140, 52, 14, OL, '#fff');
+  text('提供', 140, 43, 18, OL, '#fff');
   text(String(S.served), 222, 43, 32, '#e63946');
   if (S.up.got) {
     shape(R(18, 76, 250, 40, 20), '#fff', 4); present(44, 108, 0.6, 0);
-    text(`×${S.up.spd.toFixed(1)}  max ${S.up.cap}`, 70, 96, 17, '#e63946', '#fff', 'left');
+    text(`×${S.up.spd.toFixed(1)}  最大${S.up.cap}羽`, 70, 96, 17, '#e63946', '#fff', 'left');
   }
-  if (S.rev) { shape(R(VW / 2 - 140, 76, 280, 40, 20), '#fff', 4); text('Reverse mode 逆転モード', VW / 2, 96, 17, '#8338ec', '#fff'); }
+  if (S.rev || S.flee) { shape(R(VW / 2 - 140, 76, 280, 40, 20), '#fff', 4); text(S.rev ? '逆転モード' : '逃げろ！', VW / 2, 96, 17, S.rev ? '#8338ec' : '#e63946', '#fff'); }
   pill(VW / 2 - 80, 160);
   const s = Math.ceil(S.time), low = S.time < 10 && S.phase === 'play';
   text(`${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`, VW / 2, 43, 32, low ? '#e63946' : OL, '#fff');
   pill(VW - 300, 282);
   text('UFO', VW - 262, 43, 16, OL, '#fff');
   const sn = storm() >= 2 ? 5 : (S.stormN || 0) % 5;
-  if (S.noStorm) text(`Stolen 盗まれた ${S.stolen}`, VW - 140, 43, 17, OL, '#fff');
+  if (S.noStorm) text(`盗まれた ${S.stolen}`, VW - 140, 43, 17, OL, '#fff');
   else for (let i = 0; i < 5; i++) {
     g.globalAlpha = i < sn ? 0.25 : 1;
     drawChicken(VW - 210 + i * 44, 62, 0.6, 1, 0, false, false);
@@ -849,7 +929,7 @@ function drawHUD() {
   }
   if (storm()) {
     shape(R(VW - 300, 76, 282, 40, 20), '#fff', 4);
-    text(storm() === 1 ? 'Snowstorm 吹雪' : 'Blizzard 大吹雪', VW - 159, 96, 17, '#3a86ff', '#fff');
+    text(storm() === 1 ? '吹雪' : '大吹雪', VW - 159, 96, 17, '#3a86ff', '#fff');
   }
 }
 
@@ -867,6 +947,7 @@ function draw(t) {
     else drawChicken(cx, cy - ly - Math.abs(Math.sin(ch.ph * 9)) * (ch.st === 'walk' && !ch.lift ? 3 : 0), sc * p, ch.dir, ch.ph, ch.st === 'peck' && !ch.lift && Math.sin(ch.ph * 8) > 0, false, ch.lift);
   }
   drawSanta(t);
+  drawNpc(t);
   drawChef(t);
   for (const b of S.fly) {
     const front = S.cust.find(k => k.st === 'wait'), tx = front ? front.x : SLOTS[0];
